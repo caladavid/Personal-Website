@@ -2,7 +2,7 @@ import React from 'react'
 import ProjectCard from './ProjectCard'
 import Chatelity from "../public/images/Chatelity.png"
 import MP3Vault from "../public/images/projects/mp3vault.png"
-import SpoilAvoider from "../public/images/projects/spoilersafe.png"
+import SpoilSafe from "../public/images/projects/spoilersafe3.png"
 import Astralea from "../public/images/astralea.png"
 
 import '../app/globals.css'
@@ -14,8 +14,19 @@ const Projects = () => {
             <div className='w-11/12 pb-20 mx-auto px-5 md:px-10 2xl:w-3/4'>
                 <h1 className="break-words font-semibold uppercase text-5xl sm:text-7xl md:text-8xl lg:text-8xl py-20">Projects</h1>
                 <div className='flex flex-col gap-8'>
+
                     <ProjectCard
                         number="01"
+                        title='SpoilerSafe'
+                        /* info={["TypeScript", "Chrome APIs", "DOM Manipulation"]} */
+                        info={["Fullstack Extension Developer"]}
+                        src={SpoilSafe}
+                        desc="SpoilerSafe is a browser extension designed to help you avoid spoilers on YouTube and Twitter. "
+                        /* webLink='https://spoilersafe.vercel.app/' */
+                    />
+
+                    <ProjectCard
+                        number="02"
                         title="Astralea"
                         /* info={['Next JS', 'Tailwind CSS', 'Jikan API']} */
                         info={["Frontend Developer"]}
@@ -25,7 +36,7 @@ const Projects = () => {
                     />
 
                     <ProjectCard
-                        number="02"
+                        number="03"
                         title="Chatelity"
                         /* info={['React','JWT', 'MERN stack', 'Socket.io']} */
                         info={["Fullstack Developer"]}
@@ -36,7 +47,7 @@ const Projects = () => {
                     />
 
                     <ProjectCard
-                        number="03"
+                        number="04"
                         title='MP3Vault'
                         /* info={['Python', 'Pytube']} */
                         info={["Backend Developer"]}
@@ -45,15 +56,7 @@ const Projects = () => {
                         /* githubLink='https://github.com/caladavid/MP3Vault.git' */
                     />
 
-                    <ProjectCard
-                        number="04"
-                        title='SpoilerSafe'
-                        /* info={["TypeScript", "Chrome APIs", "DOM Manipulation"]} */
-                        info={["Fullstack Extension Developer"]}
-                        src={SpoilAvoider}
-                        desc="SpoilerSafe is a browser extension designed to help you avoid spoilers on YouTube and Twitter. "
-                        /* webLink='https://spoilersafe.vercel.app/' */
-                    />
+
                 </div>
             </div>
         </section>

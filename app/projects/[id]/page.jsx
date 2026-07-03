@@ -2,9 +2,9 @@ import BackSVG from "@/components/svg/BackSVG";
 import Wrapper from "@/components/Wrapper";
 import Image from "next/image";
 import Link from "next/link";
+import { getProjectSchema } from "@/lib/schema";
 
-export function getProjectsDataBySlug(slug) {
-    const projects = [
+export const projectsData = [
         {
             "slug": "astralea",
             "title": "Astralea",
@@ -41,16 +41,13 @@ export function getProjectsDataBySlug(slug) {
             "slug": "spoilersafe",
             "title": "SpoilerSafe",
             "role": "Fullstack Extension Developer",
-            "description": "A browser extension that hides or blurs potential spoiler content on social media and video platforms based on user-defined keywords.",
+            "description": "A browser extension that blurs spoilers on YouTube and Twitter/X based on keywords you choose.",
             "technologies": ["TypeScript", "Chrome APIs", "DOM Manipulation"],
-            "problem": "Users who watch series often get spoiled by thumbnails or video titles on platforms like YouTube. There was no effective tool to dynamically block spoiler content across platforms.",
-            "solution": "Created a browser extension that allows users to define spoiler keywords (like 'Attack on Titan') and blocks spoiler content using DOM mutation observers. The extension automatically blurs or hides spoiler content using DOM observers, with support for real-time keyword updates and platform toggling.",
-            "result": "Enhanced content browsing experience by shielding users from unwanted spoilers across multiple platforms.",
+            "problem": "Anyone who falls behind on a show risks getting spoiled by a thumbnail, a title, or a tweet before they've watched the episode. YouTube and Twitter/X keep feeding new content as you scroll, and no existing tool caught spoilers automatically across both platforms.",
+            "solution": "Users add keywords for the shows they're avoiding spoilers for, and the extension blurs any matching title, thumbnail, or post as soon as it loads, including content that appears while scrolling. Keywords sync across devices, update without a page refresh, and can be turned on or off per platform.",
+            "result": "EUsers can browse YouTube and Twitter/X normally again without scanning every title first or avoiding the apps altogether.",
             "url": "https://spoilersafe.vercel.app/",
-            "images": [
-                "/images/projects/spoilersafe.png",
-                "/images/projects/spoilersafe-2.png",
-            ]
+            "videos": ["/videos/spoilersafe/spoilersafe.mp4"]
         },
         {
             "slug": "crimereporter",
@@ -79,9 +76,10 @@ export function getProjectsDataBySlug(slug) {
             ],
 
         },
-    ]
-    return projects.find(project => project.slug === slug);
+]
 
+export function getProjectsDataBySlug(slug) {
+    return projectsData.find(project => project.slug === slug);
 };
 
 const addSeparation = (text, currentIndex, totalLengthOfArray) => {
@@ -93,12 +91,26 @@ const addSeparation = (text, currentIndex, totalLengthOfArray) => {
     }
 }
 
+export function generateMetadata({ params }) {
+    const project = getProjectsDataBySlug(params.id)
+    if (!project) return {}
+    return {
+        title: `${project.title} | David Cala`,
+        description: project.description,
+    }
+}
+
 const Page = ({ params }) => {
     const projectSlug = params.id
     const project = getProjectsDataBySlug(projectSlug)
+    const projectSchema = getProjectSchema(project)
 
     return (
         <section className="h-full pb-20 ">
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(projectSchema) }}
+            />
             <div className="w-full bg-black text-white py-10 mb-4 ">
                 <Wrapper newClass="max-w-[1024px]">
                     <Link href={"/"} className="flex hover:ml-4 transition-all w-fit">
@@ -166,7 +178,7 @@ const Page = ({ params }) => {
 
 
                 </div>
-                <div className="h-full w-full flex flex-col items-center">
+                <div className="h-full w-full flex flex-col items-center gap-4">
                     {project.images && project.images.length > 0 ? (
                         project.images.map((imagePath, index) => {
                             return (
@@ -181,7 +193,20 @@ const Page = ({ params }) => {
                                 />
                             );
                         })
-                    ) : (
+                    ) : null}
+                    {project.videos && project.videos.length > 0 ? (
+                        project.videos.map((videoPath, index) => {
+                            return (
+                                <video
+                                    key={index}
+                                    src={videoPath}
+                                    controls
+                                    className="rounded-lg w-full max-w-[1000px]"
+                                />
+                            );
+                        })
+                    ) : null}
+                    {(!project.images || project.images.length === 0) && (!project.videos || project.videos.length === 0) && (
                         <p>No images available for this project.</p>
                     )}
                 </div>

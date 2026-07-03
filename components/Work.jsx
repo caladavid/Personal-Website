@@ -4,6 +4,27 @@ import WorkCard from './WorkCard'
 
 const jobs = [
     {
+        "title": "Celcom",
+        "desc": [
+            "Led the adaptation of an open-source Email Builder solution to meet Celcom's specific requirements.",
+            "Took over the continuous development of a tarot services web platform integrating AI technologies.",
+            "Designed and implemented an automated GEO (Generative Engine Optimization) pipeline to automatically generate, validate, and serve structural metadata (JSON-LD, robots, LLMs) across WordPress sites, ensuring they are optimized for AI search engines.",
+            "Provided ongoing support to developers and product teams, acting as a bridge between design and implementation."
+        ],
+        "rol": "Full-Stack Developer",
+        "date": "Aug 2025 – Present",
+        "location": "Remote",
+        "url": "https://www.celcomlatam.com",
+        "technologies": [
+            "Vue",
+            "React",
+            "Supabase",
+            "Wordpress",
+            "OpenAI API",
+            "n8n"
+        ]
+    },
+    {
         "title": "CleanerGDC",
         "desc": "Build a desktop app to automate repetitive Windows processes, centralize key tools, and reduce operational time for technical staff.",
         "rol": "Software Developer",

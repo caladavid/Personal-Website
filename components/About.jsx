@@ -32,7 +32,7 @@ const About = () => {
         <div className=" ">
           <div className=" lg:text-xl">
             <p className="mb-4">Hey there! I&rsquo;m David Cala, and I enjoy simplifying complex things. I love building intuitive, responsive web apps that feel smooth and solve real problems. Whether it’s a dynamic dashboard, a tool that automates repetitive tasks, or a clean user interface, I like turning ideas into things people can actually use.</p>
-            <p className="mb-4">Over the past 2 years, I&rsquo;ve been building projects that help me grow as a developer. I’ve tackled real challenges on my own, from design to implementation, learning how to ship things that actually work.</p>
+            <p className="mb-4">Over the past 3 years, I&rsquo;ve been building projects that help me grow as a developer. I’ve tackled real challenges on my own, from design to implementation, learning how to ship things that actually work.</p>
             <p className="mb-8">Beyond writing code, I care about making things that make sense for the people who use them. I pay attention to details, but I never lose sight of the bigger picture. I’m always looking for ways to automate the boring stuff, improve what&rsquo;s already there, and learn something new along the way.</p>
             <div>
               <p className="mb-4 text-lg">Here are a few technologies I&rsquo;ve been working with recently:</p>

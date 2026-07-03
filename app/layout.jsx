@@ -2,6 +2,8 @@ import Header from '@/components/Header'
 import { Source_Sans_3 } from 'next/font/google'
 import './globals.css'
 import Footer from '@/components/Footer'
+import { siteConfig } from '@/lib/site'
+import { getPersonSchema, getWebsiteSchema } from '@/lib/schema'
 
 const SourceSans3 = Source_Sans_3({
   subsets: ['latin'],
@@ -10,15 +12,27 @@ const SourceSans3 = Source_Sans_3({
 })
 
 export const metadata = {
-  title: 'David Cala | Full-Stack Developer',
-  description: 'David Cala a passionate problem-solver who loves building things from scratch.',
-  author: 'David Cala',
+  metadataBase: new URL(siteConfig.url),
+  title: siteConfig.title,
+  description: siteConfig.description,
+  authors: [{ name: siteConfig.name }],
 }
 
 export default function RootLayout({ children }) {
+  const personSchema = getPersonSchema();
+  const websiteSchema = getWebsiteSchema();
+
   return (
     <html lang="en">
       <body className={SourceSans3.className}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+        />
         <Header />
           <main className='overflow-hidden'>{children}</main>
         <Footer />

@@ -9,7 +9,13 @@ const WorkCard = ({ url, date, title, location, desc, technologies, role }) => {
             <div className='md:w-[85%]'>
                 <h3 className='font-bold text-xl'>{role} · {title}</h3>
                 <span className=' italic'>{location}</span>
-                <p className='py-2 '>{desc}</p>
+                {Array.isArray(desc) ? (
+                    <ul className='list-disc pl-5 py-2 flex flex-col gap-1'>
+                        {desc.map((line, index) => <li key={index}>{line}</li>)}
+                    </ul>
+                ) : (
+                    <p className='py-2 whitespace-pre-line'>{desc}</p>
+                )}
                 <ul  className='flex flex-col md:flex-row gap-1'>
                     {technologies && technologies.map((tech, index) =>
                         <li key={index} className='w-fit px-3 py-1 rounded-full mr-2 gap-4 font-bold bg-[#f3521831]  text-orange text-sm'>
