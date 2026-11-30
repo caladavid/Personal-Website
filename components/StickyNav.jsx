@@ -31,7 +31,7 @@ const StickyNav = ({ isOpen, close }) => {
               <Link href='/#about' className="md:text-xl text-white hover:text-orange transition-all" onClick={() => close()}>About</Link>
             </li>
             <li>
-              <Link href='/#experience' className="md:text-xl text-white hover:text-orange transition-all" onClick={() => close()}>My experiences</Link>
+              <Link href='/#experience' className="md:text-xl text-white hover:text-orange transition-all" onClick={() => close()}>Experience</Link>
             </li>
             <li>
               <Link href='/#projects' className="md:text-xl text-white hover:text-orange transition-all" onClick={() => close()}>Projects</Link>
