@@ -98,3 +98,51 @@ button.stickyNav{
       @apply scroll-smooth;
     }
   }
+
+/* ---------- project rows (components/ProjectCard.jsx) ---------- */
+/* Orange plate wipes in from the left and leaves to the right.
+   transform only, so it runs on the compositor and stays smooth. */
+.project-row::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #ea5924;
+    z-index: -1;
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform .45s cubic-bezier(.65, 0, .35, 1);
+    will-change: transform;
+}
+.project-row:hover::before,
+.project-row:focus-visible::before {
+    transform: scaleX(1);
+    transform-origin: left center;
+}
+.project-row,
+.project-row * {
+    transition: color .3s ease .08s;
+}
+@media (prefers-reduced-motion: reduce) {
+    .project-row::before,
+    .project-row,
+    .project-row * { transition: none; }
+}
+
+/* ---------- title cards (components/TitleCards.jsx) ---------- */
+.title-card {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    padding: 36px;
+    pointer-events: none;
+}
+.title-card--number { background: #F6F6F6; color: #ea5924; place-items: center; }
+.title-card__number { font-weight: 900; font-size: clamp(160px, 36vw, 520px); line-height: .8; }
+.title-card--title { background: #151819; color: #F6F6F6; align-content: end; gap: 20px; }
+.title-card__caption { color: #ea5924; font-size: 12px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; }
+.title-card__title { font-weight: 900; text-transform: uppercase; letter-spacing: -.015em; line-height: .86; font-size: clamp(64px, 14vw, 230px); overflow-wrap: anywhere; }
+.title-card--statement { background: #ea5924; color: #151819; align-items: center; }
+.title-card__statement { font-weight: 700; line-height: 1.1; font-size: clamp(38px, 6.6vw, 104px); max-width: 14ch; }
+.title-card--fade { animation: title-card-fade .5s ease both; }
+@keyframes title-card-fade { from { opacity: 0; } 30% { opacity: 1; } 70% { opacity: 1; } to { opacity: 0; } }

@@ -2,12 +2,13 @@ import Header from '@/components/Header'
 import { Source_Sans_3 } from 'next/font/google'
 import './globals.css'
 import Footer from '@/components/Footer'
+import TitleCards from '@/components/TitleCards'
 import { siteConfig } from '@/lib/site'
 import { getPersonSchema, getWebsiteSchema } from '@/lib/schema'
 
 const SourceSans3 = Source_Sans_3({
   subsets: ['latin'],
-  weight: ['300', '400', '600', '700'],
+  weight: ['300', '400', '600', '700', '900'],
   variable: '--SourceSansPro-font'
 })
 
@@ -51,6 +52,7 @@ export default function RootLayout({ children }) {
         <Header />
           <main className='overflow-hidden'>{children}</main>
         <Footer />
+        <TitleCards />
       </body>
     </html>
   )
