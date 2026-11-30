@@ -10,18 +10,32 @@ import ReactSVG from "./svg/ReactSVG"
 import TailwindSVG from "./svg/TailwindSVG"
 import MySQLSVG from "./svg/MySQLSVG"
 import LaravelSVG from "./svg/LaravelSVG"
+import TypeScriptSVG from "./svg/TypeScriptSVG"
+import VueSVG from "./svg/VueSVG"
+import NodeSVG from "./svg/NodeSVG"
+import MongoDBSVG from "./svg/MongoDBSVG"
+import SupabaseSVG from "./svg/SupabaseSVG"
+import N8nSVG from "./svg/N8nSVG"
+import ClaudeSVG from "./svg/ClaudeSVG"
 
 import "swiper/css"
 import "swiper/css/a11y"
 
 const skills = [
-  { icon: JsSVG, label: "Javascript" },
+  { icon: JsSVG, label: "JavaScript" },
+  { icon: TypeScriptSVG, label: "TypeScript" },
   { icon: ReactSVG, label: "React" },
   { icon: NextjsSVG, label: "Next.js" },
+  { icon: VueSVG, label: "Vue" },
+  { icon: NodeSVG, label: "Node.js" },
   { icon: TailwindSVG, label: "Tailwind CSS" },
   { icon: PythonSvg, label: "Python" },
+  { icon: MongoDBSVG, label: "MongoDB" },
   { icon: MySQLSVG, label: "MySQL" },
+  { icon: SupabaseSVG, label: "Supabase" },
   { icon: LaravelSVG, label: "Laravel" },
+  { icon: N8nSVG, label: "n8n" },
+  { icon: ClaudeSVG, label: "Claude" },
 ]
 
 const SkillsCarousel = () => {
