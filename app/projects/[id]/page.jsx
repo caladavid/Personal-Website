@@ -159,6 +159,9 @@ const Page = async ({ params }) => {
                                 <video
                                     key={index}
                                     src={videoPath}
+                                    poster={project.videoPoster}
+                                    preload="none"
+                                    playsInline
                                     controls
                                     className="rounded-lg w-full max-w-[1000px]"
                                 />

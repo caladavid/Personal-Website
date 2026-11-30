@@ -4,7 +4,7 @@ import { getFeaturedProjects } from '@/lib/projects'
 import Chatelity from "../public/images/Chatelity.png"
 import MP3Vault from "../public/images/projects/mp3vault.png"
 import SpoilSafe from "../public/images/projects/spoilersafe3.png"
-import Astralea from "../public/images/astralea.png"
+import Astralea from "../public/images/projects/astralea.webp"
 
 // Card cover images are static imports (Next.js reads their size at build time).
 // Keyed by project slug from lib/projects.js.
