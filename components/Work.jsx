@@ -6,9 +6,9 @@ const jobs = [
     {
         "title": "Celcom",
         "desc": [
-            "Led the adaptation of an open-source Email Builder solution to meet Celcom's specific requirements.",
-            "Took over the continuous development of a tarot services web platform integrating AI technologies.",
-            "Designed and implemented an automated GEO (Generative Engine Optimization) pipeline to automatically generate, validate, and serve structural metadata (JSON-LD, robots, LLMs) across WordPress sites, ensuring they are optimized for AI search engines.",
+            "Turned an open-source Vue email builder into the campaign editor that Flex clients use to build their emails, replacing a previous builder that didn't fit their needs: HTML and ZIP template import into editable blocks, Outlook and Gmail compatibility, per-recipient variables and a full security audit.",
+            "Took Celcom's sites from no GEO (Generative Engine Optimization) to about 900 JSON-LD schemas, robots.txt and llms.txt served across 4 production WordPress sites, through a Node crawler, a CI-validated data repository and a WordPress plugin updated by signed webhook.",
+            "Took over Runa Tarot, an AI tarot chat where 463 users have asked over 2,200 questions. Built its React and TypeScript frontend and admin panel, and moved AI calls, Mercado Pago payments and single sign-on server-side on Supabase Edge Functions.",
             "Provided ongoing support to developers and product teams, acting as a bridge between design and implementation."
         ],
         "rol": "Full-Stack Developer",
@@ -18,8 +18,11 @@ const jobs = [
         "technologies": [
             "Vue",
             "React",
+            "TypeScript",
+            "Node.js",
             "Supabase",
-            "Wordpress",
+            "WordPress",
+            "PHP",
             "OpenAI API",
             "n8n"
         ]
