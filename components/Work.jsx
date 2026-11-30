@@ -1,6 +1,6 @@
-import React from 'react'
 import Wrapper from './Wrapper'
 import WorkCard from './WorkCard'
+import SectionHeading from './SectionHeading'
 
 const jobs = [
     {
@@ -54,13 +54,14 @@ const jobs = [
 
 const Work = () => {
     return (
-        <section className='pb-20'>
+        <section id='experience' className='pb-20 scroll-mt-24'>
             <Wrapper>
-                <h2 id='experience' className="font-semibold uppercase text-5xl sm:text-7xl md:text-8xl lg:text-8xl pt-20 pb-9">My Experience</h2>
+                <SectionHeading>Experience</SectionHeading>
+                <div className='border-b border-black/80'>
                 {
-                    jobs.map((job, index) => (
-                        <div key={index} className='flex pb-4'>
-                            <WorkCard
+                    jobs.map((job) => (
+                        <WorkCard
+                                key={job.title}
                                 date={job.date}
                                 role={job.rol}
                                 location={job.location}
@@ -69,9 +70,9 @@ const Work = () => {
                                 desc={job.desc}
                                 technologies={job.technologies}
                             />
-                        </div>
                     ))
                 }
+                </div>
             </Wrapper>
         </section>
     )
