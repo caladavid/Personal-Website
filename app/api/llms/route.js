@@ -1,7 +1,7 @@
 import { siteConfig } from "@/lib/site";
-import { projectsData } from "../../projects/[id]/page";
+import { projectsData } from "@/lib/projects";
 
-export const dynamic = "force-dynamic";
+export const dynamic = "force-static";
 
 export async function GET() {
     const projectLines = projectsData
