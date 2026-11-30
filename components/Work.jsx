@@ -23,8 +23,7 @@ const jobs = [
             "Supabase",
             "WordPress",
             "PHP",
-            "OpenAI API",
-            "n8n"
+            "OpenAI API"
         ]
     },
     {
