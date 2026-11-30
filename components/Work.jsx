@@ -48,7 +48,6 @@ const jobs = [
             "TailwindCSS",
             "GSAP",
             "Framer Motion",
-            "GSAP",
         ]
     },
 ]
@@ -57,7 +56,7 @@ const Work = () => {
     return (
         <section className='pb-20'>
             <Wrapper>
-                <h1 id='experience' className="font-semibold uppercase text-5xl sm:text-7xl md:text-8xl lg:text-8xl pt-20 pb-9">My Experience</h1>
+                <h2 id='experience' className="font-semibold uppercase text-5xl sm:text-7xl md:text-8xl lg:text-8xl pt-20 pb-9">My Experience</h2>
                 {
                     jobs.map((job, index) => (
                         <div key={index} className='flex pb-4'>
