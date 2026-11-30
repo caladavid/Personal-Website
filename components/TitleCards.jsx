@@ -25,7 +25,7 @@ const HOME_SECTIONS = {
     "": { title: "David Cala", statement: "Making the web work for you." },
     about: { title: "About", statement: "I enjoy simplifying complex things." },
     experience: { title: "Experience", statement: "From desktop tools to AI pipelines." },
-    projects: { title: "Projects", statement: "Four projects, each one a real problem solved." },
+    projects: { title: "Projects", statement: "Browser extensions, web platforms, real-time apps and desktop tools." },
     contact: { title: "Contact", statement: "Ready to bring your ideas to life?" },
 }
 

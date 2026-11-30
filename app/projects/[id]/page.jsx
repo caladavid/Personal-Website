@@ -125,7 +125,7 @@ const Page = async ({ params }) => {
                         <Link href="/#projects" className={`${caption} text-orange w-fit hover:text-white transition-colors relative z-10 py-2 -my-2 mb-2`}>
                             ← Back to projects
                         </Link>
-                        <h1 className={`${heavy} text-[clamp(56px,11vw,184px)] break-words`}>
+                        <h1 className={`${heavy} text-[clamp(38px,11vw,184px)] break-words`}>
                             {project.title}<span className="text-orange">.</span>
                         </h1>
                         <div className="h-1 bg-white w-full max-w-[720px]" aria-hidden="true"></div>
@@ -225,7 +225,7 @@ const Page = async ({ params }) => {
                 >
                     <span className="min-w-0">
                         <span className={`${caption} text-orange`}>Next project</span>
-                        <span className={`${heavy} block mt-4 text-[clamp(48px,8vw,120px)] break-words group-hover:text-orange transition-colors`}>
+                        <span className={`${heavy} block mt-4 text-[clamp(32px,8.5vw,120px)] break-words group-hover:text-orange transition-colors`}>
                             {next.title}<span className="text-orange group-hover:text-black">.</span>
                         </span>
                     </span>
