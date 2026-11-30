@@ -6,22 +6,11 @@ import { AnimatePresence, motion } from 'framer-motion';
 
 const StickyNav = ({ isOpen, close }) => {
 
+  // Lock page scroll while the menu is open.
   useEffect(() => {
-    const handleBodyScroll = () => {
-      document.body.style.overflowY = isOpen ? 'hidden' : 'auto';
-    };
-
-    handleBodyScroll();
-
-    if (isOpen) {
-      window.addEventListener('scroll', handleBodyScroll);
-    } else {
-      window.removeEventListener('scroll', handleBodyScroll);
-    }
-
-    return () => {
-      window.removeEventListener('scroll', handleBodyScroll);
-    };
+    if (!isOpen) return
+    document.body.style.overflowY = 'hidden'
+    return () => { document.body.style.overflowY = '' }
   }, [isOpen]);
 
   return (

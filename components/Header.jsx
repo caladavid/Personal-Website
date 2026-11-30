@@ -25,7 +25,8 @@ const Header = () => {
         const handleScroll = () => {
             setSticky(window.scrollY > window.innerHeight);
         };
-        window.addEventListener('scroll', handleScroll);
+        handleScroll();
+        window.addEventListener('scroll', handleScroll, { passive: true });
         return () => window.removeEventListener('scroll', handleScroll);
       }, []);
 
