@@ -1,8 +1,8 @@
 "use client"
+import Link from "next/link";
 import React, { useEffect } from 'react'
 import { AnimatePresence, motion } from 'framer-motion';
 
-import '../app/globals.css'
 
 const StickyNav = ({ isOpen, close }) => {
 
@@ -39,16 +39,16 @@ const StickyNav = ({ isOpen, close }) => {
             exit={{ opacity: 0, right: '-100%' }}
           >
             <li>
-              <a href='#about' className="md:text-xl text-white hover:text-orange transition-all" onClick={() => close()}>About</a>
+              <Link href='/#about' className="md:text-xl text-white hover:text-orange transition-all" onClick={() => close()}>About</Link>
             </li>
             <li>
-              <a href='#experience' className="md:text-xl text-white hover:text-orange transition-all" onClick={() => close()}>My experiences</a>
+              <Link href='/#experience' className="md:text-xl text-white hover:text-orange transition-all" onClick={() => close()}>My experiences</Link>
             </li>
             <li>
-              <a href='#projects' className="md:text-xl text-white hover:text-orange transition-all" onClick={() => close()}>Projects</a>
+              <Link href='/#projects' className="md:text-xl text-white hover:text-orange transition-all" onClick={() => close()}>Projects</Link>
             </li>
             <li>
-              <a href='#contact' className="md:text-xl text-white hover:text-orange transition-all" onClick={() => close()}>Contact</a>
+              <Link href='/#contact' className="md:text-xl text-white hover:text-orange transition-all" onClick={() => close()}>Contact</Link>
             </li>
             {/* <li>
               <a href='/docs/DavidCalaResume.pdf' download className="hover:bg-orange  md:text-xl text-white border-2 border-orange hover:transition-all py-4 p-8 rounded-md">Resume</a>

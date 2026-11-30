@@ -1,4 +1,5 @@
 "use client"
+import Link from "next/link";
 import { useEffect, useState } from "react"
 import MenuOpenSVG from "./svg/MenuOpenSVG";
 import CloseMenuSVG from "./svg/CloseMenuSVG";
@@ -6,7 +7,6 @@ import StickyNav from "./StickyNav";
 import Logo from "./svg/Logo";
 import { AnimatePresence, motion } from "framer-motion";
 
-import '../app/globals.css'
 import { usePathname } from "next/navigation";
 
 const Header = () => {
@@ -33,8 +33,7 @@ const Header = () => {
         <header>
             <nav className={`${isHomePage ? "border-b-[1px] text-black/80 border-black/80" : ""} relative flex justify-between w-11/12 2xl:w-3/4 m-auto transition-all  overflow-hidden`}>
                 <div className="text-base lg:text-lg p-9 uppercase">
-                    <a className="hover:text-orange"
-                    href='/' aria-label="Logo"><Logo width={50} className='hover:fill-white transition-all'/></a>
+                    <Link className="hover:text-orange" href='/' aria-label="Logo"><Logo width={50} className='hover:fill-white transition-all'/></Link>
                 </div>
 
                 <button
@@ -58,16 +57,16 @@ const Header = () => {
                 {<StickyNav isOpen={isMenuOpen} close={close}/>}
                 <ul className="hidden md:w-auto md:h-auto md:mb-0 md:bg-transparent md:flex md:flex-row md:justify-between gap-5 lg:gap-20  text-base lg:text-lg p-9 uppercase">
                     <li className="hover:text-orange transition-all">
-                        <a href='#about'>About</a>
+                        <Link href='/#about'>About</Link>
                     </li>
                     <li className="hover:text-orange transition-all">
-                        <a href='/#experience'>Experience</a>
+                        <Link href='/#experience'>Experience</Link>
                     </li>
                     <li className="hover:text-orange transition-all">
-                        <a href='/#projects'>Projects</a>
+                        <Link href='/#projects'>Projects</Link>
                     </li>
                     <li className="hover:text-orange transition-all">
-                        <a href='/#contact'>Contact</a>
+                        <Link href='/#contact'>Contact</Link>
                     </li>
                     {/* <li>
                         <a href='/docs/DavidCalaResume.pdf' download className="hover:bg-[#c94d20] text-grey  bg-orange py-4 p-8 rounded-md transition-all">Resume</a>
